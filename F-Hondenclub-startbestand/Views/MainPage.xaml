@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:ViewModels="clr-namespace:Hondenclub.ViewModels" x:DataType="ViewModels:MainViewModel" x:Class="Hondenclub.Views.MainPage" Title="{Binding Title}">
+    <VerticalStackLayout>
+        <Grid ColumnDefinitions="auto, auto" RowDefinitions="auto,auto,auto" ColumnSpacing="10" RowSpacing="5">
+            <Label Text="Naam" Grid.Row="0" Grid.Column="0" />
+            <Label Text="R-nummer" Grid.Row="1" Grid.Column="0" />
+            <Label Text="Klasgroep" Grid.Row="2" Grid.Column="0" />
+
+            <Label Text="{Binding Name}" Grid.Row="0" Grid.Column="1" />
+            <Label Text="{Binding StudentNumber}" Grid.Row="1" Grid.Column="1" />
+            <Label Text="{Binding Group}" Grid.Row="2" Grid.Column="1" />
+        </Grid>
+    </VerticalStackLayout>
+</ContentPage>

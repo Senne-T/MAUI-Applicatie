@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ViewModels="clr-namespace:Hondenclub.ViewModels" 
+             xmlns:Models="clr-namespace:Hondenclub.Models"
+             x:DataType="ViewModels:CrudViewModel" 
+             x:Class="Hondenclub.Views.CrudPage" 
+             Title="{Binding Title}">
+    <Grid ColumnDefinitions="*,*" RowDefinitions="*">
+        <CollectionView ItemsSource="{Binding Personen}" 
+                        Grid.Row="0" Grid.Column="0" 
+                        SelectionMode="Single" 
+                        SelectedItem="{Binding SelectedPersoon}"
+                        EmptyView="No items to display">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="Models:Person">
+                    <VerticalStackLayout Padding="10">
+                        <Label Text="{Binding .}" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <VerticalStackLayout Spacing="10" Grid.Column="1" Grid.Row="0">
+            <Label Text="Id" />
+            <Entry Text="{Binding SelectedPersoon.Id}" IsEnabled="False" Placeholder="Id" />
+            <Label Text="Voornaam" />
+            <Entry Text="{Binding SelectedPersoon.Firstname}" Placeholder="Voornaam" />
+            <Label Text="Achternaam" />
+            <Entry Text="{Binding SelectedPersoon.Lastname}" Placeholder="Achternaam" />
+            <Label Text="Telefoon" />
+            <Entry Text="{Binding SelectedPersoon.Phone}" Placeholder="Telefoon" />
+            <Label Text="Email" />
+            <Entry Text="{Binding SelectedPersoon.Email}" Placeholder="Email" />
+            <Label Text="Woonplaats" />
+            <Picker ItemsSource="{Binding Steden}" SelectedItem="{Binding SelectedPersoon.City}"/>
+            <Label Text="Club" />
+            <Picker ItemsSource="{Binding Clubs}" SelectedItem="{Binding SelectedPersoon.Club}"/>
+
+            <Button Text="Add person" Command="{Binding PersoonToevoegenCommand}"/>
+            <Button Text="Update person" Command="{Binding PersoonAanpassenCommand}"/>
+            <Button Text="Delete person" Command="{Binding PersoonVerwijderenCommand}"/>
+            <Button Text="Clear fields" Command="{Binding ClearFieldsCommand}"/>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

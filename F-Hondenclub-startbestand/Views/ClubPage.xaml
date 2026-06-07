@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ViewModels="clr-namespace:Hondenclub.ViewModels" 
+             xmlns:models="clr-namespace:Hondenclub.Models"
+             x:DataType="ViewModels:ClubViewModel" 
+             x:Class="Hondenclub.Views.ClubPage" 
+             Title="{Binding Title}">
+    <Grid ColumnDefinitions="*,*" Margin="10">
+        <VerticalStackLayout Grid.Column="0">
+            <HorizontalStackLayout Spacing="10">
+                <Entry Text="{Binding Naam}" Placeholder="Naam" WidthRequest="300"/>
+                <Button Text="Clubs ophalen" Command="{Binding OphalenClubsCommand}"/>
+            </HorizontalStackLayout>
+            <ScrollView>
+                <CollectionView ItemsSource="{Binding Clubs}" SelectedItem="{Binding SelectedClub}" SelectionMode="Single">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Club">
+                            <Label Text="{Binding .}" />
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </ScrollView>
+        </VerticalStackLayout>
+        <VerticalStackLayout Grid.Column="1">
+            <Label Text="Clubinfo" FontSize="Large"/>
+            <Label Text="{Binding SelectedClub.Info}" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

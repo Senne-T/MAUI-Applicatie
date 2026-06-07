@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell x:Class="Hondenclub.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:Views="clr-namespace:Hondenclub.Views"
+    xmlns:local="clr-namespace:Hondenclub" Shell.FlyoutBehavior="Flyout" Title="Hondenclub">
+
+    <ShellContent Title="Home" ContentTemplate="{DataTemplate Views:MainPage}" Route="MainPage" />
+    <ShellContent Title="Club" ContentTemplate="{DataTemplate Views:ClubPage}" Route="ClubPage" />
+    <ShellContent Title="Person manager" ContentTemplate="{DataTemplate Views:CrudPage}" Route="CrudPage" />
+
+</Shell>
